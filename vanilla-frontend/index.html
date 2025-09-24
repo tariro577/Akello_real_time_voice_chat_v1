@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akello Voice Assistant - AI Powered Conversation</title>
+    <meta name="description" content="Experience natural conversation with Akello's advanced AI technology. Start your voice interaction today.">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="css/styles.css" as="style">
+    <link rel="preload" href="js/app.js" as="script">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Favicon and app icons -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23217BDB'/><path d='M50 25a3 3 0 0 0-3 3v14a3 3 0 0 0 6 0V28a3 3 0 0 0-3-3Z' fill='white'/><path d='M69 38v4a19 19 0 0 1-38 0v-4' stroke='white' stroke-width='2' fill='none'/><line x1='50' x2='50' y1='61' y2='67' stroke='white' stroke-width='2'/><line x1='42' x2='58' y1='67' y2='67' stroke='white' stroke-width='2'/></svg>">
+    
+    <!-- Meta tags for better SEO and social sharing -->
+    <meta property="og:title" content="Akello Voice Assistant">
+    <meta property="og:description" content="Experience natural conversation with advanced AI technology">
+    <meta property="og:type" content="website">
+    
+    <!-- Performance and security -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="#217BDB">
+    
+    <!-- Disable zoom on mobile to prevent layout issues -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <style>
+        /* Critical CSS for immediate rendering */
+        #app {
+            min-height: 100vh;
+            background: linear-gradient(135deg, hsl(240 10% 3.9%) 0%, hsl(240 15% 6%) 100%);
+        }
+        
+        /* Loading spinner */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+            color: hsl(0 0% 98%);
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid hsl(217 91% 60% / 0.3);
+            border-top: 3px solid hsl(217 91% 60%);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        /* Hide app content until loaded */
+        #app:empty::after {
+            content: '';
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main application container -->
+    <div id="app">
+        <!-- Loading state -->
+        <div class="loading">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Loading Akello Voice Assistant...</div>
+        </div>
+    </div>
+
+    <!-- Error boundary for graceful error handling -->
+    <div id="error-boundary" class="hidden" style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: hsl(240 10% 3.9%);
+        color: hsl(0 0% 98%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 24px;
+        text-align: center;
+        z-index: 9999;
+    ">
+        <h1 style="font-size: 24px; margin-bottom: 16px; color: hsl(0 84.2% 60.2%);">
+            Oops! Something went wrong
+        </h1>
+        <p style="font-size: 16px; margin-bottom: 24px; max-width: 600px; line-height: 1.6;">
+            We're sorry, but Akello Voice Assistant encountered an unexpected error. Please refresh the page to try again.
+        </p>
+        <button onclick="location.reload()" style="
+            background: hsl(217 91% 60%);
+            color: hsl(0 0% 98%);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        " onmouseover="this.style.background='hsl(217 91% 50%)'" onmouseout="this.style.background='hsl(217 91% 60%)'">
+            Refresh Page
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Error handling
+        window.addEventListener('error', function(event) {
+            console.error('Application error:', event.error);
+            showErrorBoundary();
+        });
+
+        window.addEventListener('unhandledrejection', function(event) {
+            console.error('Unhandled promise rejection:', event.reason);
+            showErrorBoundary();
+        });
+
+        function showErrorBoundary() {
+            const errorBoundary = document.getElementById('error-boundary');
+            const app = document.getElementById('app');
+            if (errorBoundary && app) {
+                errorBoundary.classList.remove('hidden');
+                app.style.display = 'none';
+            }
+        }
+
+        // Performance monitoring
+        window.addEventListener('load', function() {
+            // Log performance metrics
+            if (window.performance && window.performance.timing) {
+                const timing = window.performance.timing;
+                const loadTime = timing.loadEventEnd - timing.navigationStart;
+                console.log('Page load time:', loadTime + 'ms');
+            }
+        });
+
+        // Check for required browser features
+        function checkBrowserSupport() {
+            const requiredFeatures = [
+                'fetch',
+                'Promise',
+                'classList',
+                'addEventListener',
+                'WebSocket',
+                'getUserMedia'
+            ];
+
+            const missingFeatures = requiredFeatures.filter(feature => {
+                if (feature === 'getUserMedia') {
+                    return !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia;
+                }
+                return !(feature in window) && !(feature in document.documentElement);
+            });
+
+            if (missingFeatures.length > 0) {
+                console.warn('Missing browser features:', missingFeatures);
+                alert('Your browser may not support all features required for Akello Voice Assistant. Please update your browser for the best experience.');
+            }
+        }
+
+        checkBrowserSupport();
+    </script>
+    
+    <!-- Backend integration modules -->
+    <script src="js/websocket-manager.js"></script>
+    <script src="js/audio-manager.js"></script>
+    
+    <!-- Main application script -->
+    <script src="js/app.js"></script>
+
+    <!-- Optional: Service Worker for offline support -->
+    <script>
+        // Register service worker for better performance and offline support
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                // Uncomment the following lines if you want to add a service worker
+                /*
+                navigator.serviceWorker.register('/sw.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(function(err) {
+                        console.log('ServiceWorker registration failed');
+                    });
+                */
+            });
+        }
+    </script>
+
+    <!-- Analytics placeholder -->
+    <script>
+        // Add your analytics code here
+        // Example: Google Analytics, Mixpanel, etc.
+    </script>
+</body>
+</html>

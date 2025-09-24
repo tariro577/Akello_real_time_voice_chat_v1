@@ -1,0 +1,432 @@
+# Akello Real-Time Voice Chat - Git Ignore File
+
+# ==========================================
+# Environment Variables & Configuration
+# ==========================================
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+*.env
+
+# Environment configuration files
+config.local.py
+settings.local.py
+
+# ==========================================
+# Python
+# ==========================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#  Usually these files are written by a python script from a template
+#  before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
+#   However, in case of collaboration, if having platform-specific dependencies or dependencies
+#   having no cross-platform support, pipenv may install dependencies that don't work, or not
+#   install all needed dependencies.
+#Pipfile.lock
+
+# PEP 582; used by e.g. github.com/David-OConnor/pyflow
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# ==========================================
+# Logs and Databases
+# ==========================================
+
+# Application logs
+logs/
+*.log
+log/
+*.log.*
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# MongoDB dump files
+dump/
+*.bson
+
+# ==========================================
+# Audio Files & Media
+# ==========================================
+
+# Audio files (temporary/generated)
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.aac
+*.m4a
+*.wma
+
+# Audio processing temp files
+temp_audio/
+audio_cache/
+recordings/
+
+# ==========================================
+# Development Tools
+# ==========================================
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Vim
+*.swp
+*.swo
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# ==========================================
+# Operating System Files
+# ==========================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.tmp
+*.temp
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ==========================================
+# Project Specific
+# ==========================================
+
+# Old/backup files
+backend_old.py
+*_old.*
+*_backup.*
+*.bak
+*.backup
+
+# Test files
+test_*.py
+*_test.py
+tests/temp/
+test_output/
+test_results/
+
+# Documentation builds
+docs/build/
+docs/_build/
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+.temp/
+
+# Cache directories
+.cache/
+cache/
+__pycache__/
+
+# API keys and secrets (additional protection)
+api_keys.txt
+secrets.txt
+credentials.json
+service-account.json
+
+# ==========================================
+# Node.js (for any future frontend tools)
+# ==========================================
+
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+
+# nyc test coverage
+.nyc_output
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache (https://parceljs.org/)
+.parcel-cache
+
+# ==========================================
+# Deployment Files
+# ==========================================
+
+# Docker
+.dockerignore
+Dockerfile.*
+docker-compose.override.yml
+
+# Kubernetes
+*.k8s.yaml
+k8s/
+kubernetes/
+
+# CI/CD
+.github/workflows/deploy.yml
+.gitlab-ci.yml
+.travis.yml
+circle.yml
+
+# ==========================================
+# AI/ML Model Files
+# ==========================================
+
+# Large model files
+*.bin
+*.safetensors
+*.onnx
+*.pkl
+*.joblib
+
+# Model checkpoints
+checkpoints/
+models/saved/
+*.ckpt
+
+# ==========================================
+# Security & Monitoring
+# ==========================================
+
+# Security scanning results
+.security/
+security-report.json
+
+# Performance monitoring
+.profiler/
+*.prof
+
+# SSL Certificates (if stored locally)
+*.pem
+*.crt
+*.key
+*.p12
+*.pfx
+
+# ==========================================
+# Miscellaneous
+# ==========================================
+
+# Archive files
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Patch files
+*.patch
+*.diff
+
+# Editor backup files
+*~
+.#*
+#*#
+
+# System files
+.fuse_hidden*
+.directory
+.Trash-*
+
+# Temporary Python files
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment markers
+pyvenv.cfg
